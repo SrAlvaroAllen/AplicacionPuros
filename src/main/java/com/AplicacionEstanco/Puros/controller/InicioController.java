@@ -18,8 +18,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 public class InicioController {
     
     @GetMapping()
-    public static String mostrarInicio(){
-        
+    public String mostrarInicio(){
         
         return "inicio";
     }

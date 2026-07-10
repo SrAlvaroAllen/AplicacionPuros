@@ -22,225 +22,225 @@
 <link rel="stylesheet" href="/css/public.css">
 
 <!-- JS -->
-<script src="/js/main.js" defer></script>
+<script th:src="@{/js/main.js}" defer></script>
 
 </head>
 
 <body>
-<!-- HEADER -->
-    
-<header>
-    <div class="header-container">
-        <!-- Logo de negocio -->
-        <a href="/" class="logo">
-            <img src="webroot/images/logoInicio.png" alt="Logo LA CAVA">
-            
-            <span>LA CAVA</span>
-        </a>
-        
-        <a href="/login" class="login-button">
-            Iniciar Administrador
-        </a>
-    </div>
-</header>
+    <!-- HEADER -->
 
-<!-- MAIN -->
-<main>
-    
-    <section class="search-section">
-        <form action="#" method="get" class="search-form">
-            <div class="search-field">
-                <input type="text" id="nombre" name="nombre" placeholder="Buscar puro...">
-            </div>
-            <div class="filters-container">
-                <div class="filter-field">
-                    <label for="marca">
-                        Marca
-                    </label>
-                    
-                    <select id="marca" name="marca">
-                        <option value=""> Todos</option>
-                    </select>
-                </div>
-                
-                <div class="filter-field">
-                    <label for="pais">
-                        País
-                    </label>
-                    
-                    <select id="pais" name="pais">
-                        <option value="">Cualquiera</option>
-                    </select>
-                </div>
-                
-                <div class="filter-field">
-                    <label for="fortaleza">
-                        Fortaleza
-                    </label>
-                    
-                    <select id="fortaleza" name="fortaleza">
-                        <option value="">Cualquiera</option>
-                    </select>
-                </div>
-                <div class="search-buttons">
-                    <button type="submit">Buscar</button>
-                    <a href="/">Limpiar</a>
-                </div>
-            </div>
-        </form>
-    </section>
-    
-    <section class="catalog-section">
-        <div class="catalog-grid">
-            <article class="cigar-card">
-                <div class="card-image">
-                    <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
-                </div>
-                
-                <div class="card-content">
-                    <h3><!-- Nombre puro --> Nombre puro</h3>
-                    <p class="brand"><!-- Nombre marca -->Nombre marca</p>
-                    <div class="card-footer">
-                        <span><!-- Nombre país -->Nombre país</span>
-                        <span><!-- Precio puro -->Precio Puro €</span>
-                    </div>
-                </div>
-            </article>
-            <article class="cigar-card">
-                <div class="card-image">
-                    <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
-                </div>
-                
-                <div class="card-content">
-                    <h3><!-- Nombre puro --> Nombre puro</h3>
-                    <p class="brand"><!-- Nombre marca -->Nombre marca</p>
-                    <div class="card-footer">
-                        <span><!-- Nombre país -->Nombre país</span>
-                        <span><!-- Precio puro -->Precio Puro €</span>
-                    </div>
-                </div>
-            </article>
-            <article class="cigar-card">
-                <div class="card-image">
-                    <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
-                </div>
-                
-                <div class="card-content">
-                    <h3><!-- Nombre puro --> Nombre puro</h3>
-                    <p class="brand"><!-- Nombre marca -->Nombre marca</p>
-                    <div class="card-footer">
-                        <span><!-- Nombre país -->Nombre país</span>
-                        <span><!-- Precio puro -->Precio Puro €</span>
-                    </div>
-                </div>
-            </article>
-            <article class="cigar-card">
-                <div class="card-image">
-                    <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
-                </div>
-                
-                <div class="card-content">
-                    <h3><!-- Nombre puro --> Nombre puro</h3>
-                    <p class="brand"><!-- Nombre marca -->Nombre marca</p>
-                    <div class="card-footer">
-                        <span><!-- Nombre país -->Nombre país</span>
-                        <span><!-- Precio puro -->Precio Puro €</span>
-                    </div>
-                </div>
-            </article>
-            <article class="cigar-card">
-                <div class="card-image">
-                    <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
-                </div>
-                
-                <div class="card-content">
-                    <h3><!-- Nombre puro --> Nombre puro</h3>
-                    <p class="brand"><!-- Nombre marca -->Nombre marca</p>
-                    <div class="card-footer">
-                        <span><!-- Nombre país -->Nombre país</span>
-                        <span><!-- Precio puro -->Precio Puro €</span>
-                    </div>
-                </div>
-            </article>
-            <article class="cigar-card">
-                <div class="card-image">
-                    <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
-                </div>
-                
-                <div class="card-content">
-                    <h3><!-- Nombre puro --> Nombre puro</h3>
-                    <p class="brand"><!-- Nombre marca -->Nombre marca</p>
-                    <div class="card-footer">
-                        <span><!-- Nombre país -->Nombre país</span>
-                        <span><!-- Precio puro -->Precio Puro €</span>
-                    </div>
-                </div>
-            </article>
-            <article class="cigar-card">
-                <div class="card-image">
-                    <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
-                </div>
-                
-                <div class="card-content">
-                    <h3><!-- Nombre puro --> Nombre puro</h3>
-                    <p class="brand"><!-- Nombre marca -->Nombre marca</p>
-                    <div class="card-footer">
-                        <span><!-- Nombre país -->Nombre país</span>
-                        <span><!-- Precio puro -->Precio Puro €</span>
-                    </div>
-                </div>
-            </article>
-            <article class="cigar-card">
-                <div class="card-image">
-                    <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
-                </div>
-                
-                <div class="card-content">
-                    <h3><!-- Nombre puro --> Nombre puro</h3>
-                    <p class="brand"><!-- Nombre marca -->Nombre marca</p>
-                    <div class="card-footer">
-                        <span><!-- Nombre país -->Nombre país</span>
-                        <span><!-- Precio puro -->Precio Puro €</span>
-                    </div>
-                </div>
-            </article>
-            <article class="cigar-card">
-                <div class="card-image">
-                    <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
-                </div>
-                
-                <div class="card-content">
-                    <h3><!-- Nombre puro --> Nombre puro</h3>
-                    <p class="brand"><!-- Nombre marca -->Nombre marca</p>
-                    <div class="card-footer">
-                        <span><!-- Nombre país -->Nombre país</span>
-                        <span><!-- Precio puro -->Precio Puro €</span>
-                    </div>
-                </div>
-            </article>
+    <header>
+        <div class="header-container">
+            <!-- Logo de negocio -->
+            <a href="/" class="logo">
+                <img src="webroot/images/logoInicio.png" alt="Logo LA CAVA">
+
+                <span>LA CAVA</span>
+            </a>
+
+            <a href="/login" class="login-button">
+                Iniciar Administrador
+            </a>
         </div>
-    </section>
-    
-    <!-- Overlay -->
-    <div class="overlay"></div>
-    
-    <!-- Panel de detalle -->
-    <aside class="detail-panel">
-        <button class="close-panel">X</button>
-        <div class="detail-content">
-            <!-- Aquí irán los detalles del puro -->
+    </header>
+
+    <!-- MAIN -->
+    <main>
+
+        <section class="search-section">
+            <form action="#" method="get" class="search-form">
+                <div class="search-field">
+                    <input type="text" id="nombre" name="nombre" placeholder="Buscar puro...">
+                </div>
+                <div class="filters-container">
+                    <div class="filter-field">
+                        <label for="marca">
+                            Marca
+                        </label>
+
+                        <select id="marca" name="marca">
+                            <option value=""> Todos</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="pais">
+                            País
+                        </label>
+
+                        <select id="pais" name="pais">
+                            <option value="">Cualquiera</option>
+                        </select>
+                    </div>
+
+                    <div class="filter-field">
+                        <label for="fortaleza">
+                            Fortaleza
+                        </label>
+
+                        <select id="fortaleza" name="fortaleza">
+                            <option value="">Cualquiera</option>
+                        </select>
+                    </div>
+                    <div class="search-buttons">
+                        <button type="submit">Buscar</button>
+                        <a href="/">Limpiar</a>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="catalog-section">
+            <div class="catalog-grid">
+                <article class="cigar-card">
+                    <div class="card-image">
+                        <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
+                    </div>
+
+                    <div class="card-content">
+                        <h3><!-- Nombre puro --> Nombre puro</h3>
+                        <p class="brand"><!-- Nombre marca -->Nombre marca</p>
+                        <div class="card-footer">
+                            <span><!-- Nombre país -->Nombre país</span>
+                            <span><!-- Precio puro -->Precio Puro €</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="cigar-card">
+                    <div class="card-image">
+                        <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
+                    </div>
+
+                    <div class="card-content">
+                        <h3><!-- Nombre puro --> Nombre puro</h3>
+                        <p class="brand"><!-- Nombre marca -->Nombre marca</p>
+                        <div class="card-footer">
+                            <span><!-- Nombre país -->Nombre país</span>
+                            <span><!-- Precio puro -->Precio Puro €</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="cigar-card">
+                    <div class="card-image">
+                        <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
+                    </div>
+
+                    <div class="card-content">
+                        <h3><!-- Nombre puro --> Nombre puro</h3>
+                        <p class="brand"><!-- Nombre marca -->Nombre marca</p>
+                        <div class="card-footer">
+                            <span><!-- Nombre país -->Nombre país</span>
+                            <span><!-- Precio puro -->Precio Puro €</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="cigar-card">
+                    <div class="card-image">
+                        <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
+                    </div>
+
+                    <div class="card-content">
+                        <h3><!-- Nombre puro --> Nombre puro</h3>
+                        <p class="brand"><!-- Nombre marca -->Nombre marca</p>
+                        <div class="card-footer">
+                            <span><!-- Nombre país -->Nombre país</span>
+                            <span><!-- Precio puro -->Precio Puro €</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="cigar-card">
+                    <div class="card-image">
+                        <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
+                    </div>
+
+                    <div class="card-content">
+                        <h3><!-- Nombre puro --> Nombre puro</h3>
+                        <p class="brand"><!-- Nombre marca -->Nombre marca</p>
+                        <div class="card-footer">
+                            <span><!-- Nombre país -->Nombre país</span>
+                            <span><!-- Precio puro -->Precio Puro €</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="cigar-card">
+                    <div class="card-image">
+                        <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
+                    </div>
+
+                    <div class="card-content">
+                        <h3><!-- Nombre puro --> Nombre puro</h3>
+                        <p class="brand"><!-- Nombre marca -->Nombre marca</p>
+                        <div class="card-footer">
+                            <span><!-- Nombre país -->Nombre país</span>
+                            <span><!-- Precio puro -->Precio Puro €</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="cigar-card">
+                    <div class="card-image">
+                        <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
+                    </div>
+
+                    <div class="card-content">
+                        <h3><!-- Nombre puro --> Nombre puro</h3>
+                        <p class="brand"><!-- Nombre marca -->Nombre marca</p>
+                        <div class="card-footer">
+                            <span><!-- Nombre país -->Nombre país</span>
+                            <span><!-- Precio puro -->Precio Puro €</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="cigar-card">
+                    <div class="card-image">
+                        <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
+                    </div>
+
+                    <div class="card-content">
+                        <h3><!-- Nombre puro --> Nombre puro</h3>
+                        <p class="brand"><!-- Nombre marca -->Nombre marca</p>
+                        <div class="card-footer">
+                            <span><!-- Nombre país -->Nombre país</span>
+                            <span><!-- Precio puro -->Precio Puro €</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="cigar-card">
+                    <div class="card-image">
+                        <img src="webroot/images/puroEjemplo.jpeg" alt="No hay imagen...">
+                    </div>
+
+                    <div class="card-content">
+                        <h3><!-- Nombre puro --> Nombre puro</h3>
+                        <p class="brand"><!-- Nombre marca -->Nombre marca</p>
+                        <div class="card-footer">
+                            <span><!-- Nombre país -->Nombre país</span>
+                            <span><!-- Precio puro -->Precio Puro €</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Overlay -->
+        <div class="overlay"></div>
+
+        <!-- Panel de detalle -->
+        <aside class="detail-panel">
+            <button class="close-panel">X</button>
+            <div class="detail-content">
+                <!-- Aquí irán los detalles del puro -->
+            </div>
+        </aside>
+    </main>
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <p>
+                “Un buen puro es una conversación entre el tiempo,
+                la tierra y el hombre.”
+            </p>
         </div>
-    </aside>
-</main>
-<!-- FOOTER -->
-<footer>
-    <div class="footer-container">
-        <p>
-            “Un buen puro es una conversación entre el tiempo,
-            la tierra y el hombre.”
-        </p>
-    </div>
-</footer>
+    </footer>
 
 </body>
 </html>

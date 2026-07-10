@@ -335,7 +335,7 @@ footer{
     position: fixed;
     top: 0;
     right: 0;
-    width: 420px;
+    width: 640px;
     max-width: 90vw;
     height: 100vh;
     background: var(--surface);
@@ -399,6 +399,145 @@ footer{
     
 }
 
+
+/* LOGIN */
+
+.login-section{
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+.login-card{
+    width: 100%;
+    max-width: 450px;
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: var(--shadow);
+}
+
+.login-card h1{
+    text-align: center;
+    margin-bottom: 10px;
+    font-family: "Playfair Display", serif;
+    color: var(--text-primary);
+}
+
+.login-subtitle{
+    text-align: center;
+    color: var(--text-secondary);
+    margin-bottom: 35px;
+    line-height: 1.5;
+}
+
+.login-form{
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.form-group{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label{
+    color: var(--text-secondary);
+    font-size: .9rem;
+}
+
+.form-group input{
+    height: 52px;
+    padding: 0 18px;
+    border: 1px solid var(--boder);
+    border-radius: var(--radius);
+    background: var(--surface);
+    color: var(--text-primary);
+    outline: none;
+    transition: var(--transition);
+}
+
+.form-group input::placeholder{
+    color: var(--text-secondary);
+}
+
+.form-group input:focus{
+    border-color: var(--gold);
+    box-shadow: 0 0 10px rgba(184,150,91,.25);
+}
+
+.login-actions{
+    display: flex;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.login-actions button,
+.login-actions a{
+    flex: 1;
+    height: 52px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition:var(--transition);
+}
+
+.login-button-submit{ 
+    border: none;
+    background: var(--gold);
+    color: var(--surface);
+}
+
+.login-button-submit:hover{
+    background: var(--gold-hover);
+    transform: translateY(-2px);
+}
+
+.login-button-cancel{
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+}
+
+.login-button-cancel:hover{
+    background: var(--gold);
+    color: var(--surface);
+    transform: translateY(-2px);
+}
+
+.login-error{
+    padding: 12px;
+    border-radius: var(--radius);
+    background: rgba(180,40,40,.15);
+    border: 1px solid rgba(180,40,40,.35);
+    color: #FF9B9B;
+    text-align: center;
+}
+
+.logout-button{
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 12px 22px;
+    border-radius: var(--radius);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.logout-button:hover{
+    background: var(--gold);
+    color: var(--surface);
+}
 /* ===================================
    RESPONSIVE - TABLET VERTICAL
 =================================== */

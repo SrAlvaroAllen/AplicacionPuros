@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<!--
+Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
+-->
+<html>
+  <head>
+    <title>Panel Administrador</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="/css/main.css">
+    <link rel="stylesheet" href="/css/public.css">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <!-- Logo de negocio -->
+            <a href="/" class="logo">
+                <img src="webroot/images/logoInicio.png" alt="Logo LA CAVA">
+
+                <span>LA CAVA</span>
+            </a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="logout-button">Cerrar sesión</button>
+            </form>
+        </div>
+    </header>
+    <main>
+        
+    </main>
+    <footer>
+        <div class="footer-container">
+            <p>
+                “Un buen puro es una conversación entre el tiempo,
+                la tierra y el hombre.”
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
