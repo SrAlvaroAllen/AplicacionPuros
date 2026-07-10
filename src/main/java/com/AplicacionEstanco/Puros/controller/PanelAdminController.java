@@ -17,6 +17,15 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/admin")
 public class PanelAdminController {
     
+    /**
+     * Función mostrarPanelAdministrador
+     * 
+     * Muestra la página de administración después de 
+     * superar el login correctamente.
+     * Actua en la ruta "/admin".
+     * 
+     * @return String devuelve el nombre de la página HTML.
+     */
     @GetMapping()
     public String mostrarPanelAdministrador(){
         

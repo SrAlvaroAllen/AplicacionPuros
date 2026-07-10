@@ -17,6 +17,14 @@ import org.springframework.web.bind.annotation.RequestMapping;
 @RequestMapping("/")
 public class InicioController {
     
+    /**
+     * Función mostrarInicio
+     * 
+     * Función que devuelve el nombre de la pagina de inicio 
+     * de la aplicación.
+     * Actúa en la ruta "/".
+     * @return String nombre del archivo HTML que se debe mostrar.
+     */
     @GetMapping()
     public String mostrarInicio(){
         
