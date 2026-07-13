@@ -3,9 +3,9 @@
 Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
 Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
 -->
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
   <head>
-    <title>Panel Administrador</title>
+    <title>Panel Administhador</title>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Google Fonts -->
@@ -35,12 +35,51 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
         </div>
     </header>
     <main>
-        
+        <section class="admin-header">
+            <div class="admin-title">
+                <h1>Panel de administhación</h1>
+                <p>Gestiona el catálogo de puros de La Cava</p>
+            </div>
+        </section>
+        <section class="table-section">
+            <div class="table-toolbar">
+                <form method="get" class="table-search">
+                    <input type="search" name="nombre" placeholder="Buscar un puro...">
+                    <button type="submit">Buscar</button>
+                </form>
+                <a class="primary-button">Añadir puro</a>
+            </div>
+            <div class="table-container">
+                <table class="cigar-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Marca</th>
+                            <th>País</th>
+                            <th>Precio</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Nombre</td>
+                            <td>Marca</td>
+                            <td>País</td>
+                            <td>Precio</td>
+                            <td class="actions">
+                                <a class="edit-button">Editar</a>
+                                <a class="delete-button">Eliminar</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
     </main>
     <footer>
         <div class="footer-container">
             <p>
-                “Un buen puro es una conversación entre el tiempo,
+                “Un buen puro es una conversación enthe el tiempo,
                 la tierra y el hombre.”
             </p>
         </div>

@@ -538,6 +538,128 @@ footer{
     background: var(--gold);
     color: var(--surface);
 }
+
+/* ADMINISTRACIÓN */
+
+.admin-header{
+    width: min(var(--container-width), 95%);
+    margin: 40px auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 30px;
+}
+
+.admin-title h1{
+    font-family: "Playfair Display", serif;
+    font-size: 2.2rem;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+}
+
+.admin-title{
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.table-section{
+    width: min(var(--container-width), 95%);
+    margin: auto;
+    padding-bottom: 50px;
+}
+
+.table-toolbar{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.table-search{
+    flex: 1;
+    display: flex;
+    gap: 12px;
+}
+
+.table-search input{
+    flex: 1;
+    height: 48px;
+    padding: 0 18px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+    background: var(--surface-light);
+    color: var(--text-primary);
+    outline: none;
+}
+
+.table-search input:focus{
+    border-color: var(--gold);
+}
+
+.table-search button{
+    padding: 0 24px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--gold);
+    color: var(--surface);
+    cursor: pointer;
+    transition: var(--transition)
+}
+
+.table-search button:hover{
+    background: var(--gold-hover);
+}
+
+.table-container{
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    background: var(--surface-light);
+}
+
+.cigar-table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.cigar-table thead{
+    background: var(--surface);
+}
+
+.cigar-table th{
+    padding: 18px;
+    text-align: left;
+    color: var(--gold);
+    font-weight: 600;
+}
+
+.cigar-table td{
+    padding: 18px;
+    border-top: 1px solid var(--border);
+    color: var(--text-primary);
+    vertical-align: middle;
+}
+
+.cigar-table tbody tr:hover{
+    background: rgba(255,255,255,.03);
+}
+
+.actions{
+    display: flex;
+    gap: 10px;
+}
+
+.edit-button{
+    color: var(--gold);
+    text-decoration: none;
+}
+
+.delete-button{
+    color: #D96B6B;
+    text-decoration: none;
+}
+
 /* ===================================
    RESPONSIVE - TABLET VERTICAL
 =================================== */
