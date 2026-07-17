@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.AplicacionEstanco.Puros.config;
 
 import org.springframework.context.annotation.Bean;
@@ -57,13 +53,5 @@ public class SecurityConfiguration{
     public PasswordEncoder passwordEncoder(){
     
         return new BCryptPasswordEncoder();
-    }
-    
-    @Bean
-    public UserDetailsService userDetailsService(PasswordEncoder passwordEncoder){
-        
-        UserDetails admin = User.builder().username("admin").password(passwordEncoder.encode("1234")).roles("ADMIN").build();
-        
-        return new InMemoryUserDetailsManager(admin);
     }
 }

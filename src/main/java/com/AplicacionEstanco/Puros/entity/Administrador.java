@@ -25,7 +25,7 @@ public class Administrador {
      */
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private String idAdministrador;
+    private Long idAdministrador;
     
     /**
      * Nombre de usuario utilizada para iniciar sesión.
@@ -49,17 +49,17 @@ public class Administrador {
         this.password = password;
     }
 
-    public Administrador(String idAdministrador, String username, String password) {
+    public Administrador(Long idAdministrador, String username, String password) {
         this.idAdministrador = idAdministrador;
         this.username = username;
         this.password = password;
     }
 
-    public String getIdAdministrador() {
+    public Long getIdAdministrador() {
         return idAdministrador;
     }
 
-    public void setIdAdministrador(String idAdministrador) {
+    public void setIdAdministrador(Long idAdministrador) {
         this.idAdministrador = idAdministrador;
     }
 
