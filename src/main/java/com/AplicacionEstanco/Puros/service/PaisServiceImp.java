@@ -4,11 +4,14 @@ import com.AplicacionEstanco.Puros.entity.Pais;
 import com.AplicacionEstanco.Puros.repository.PaisRepository;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author Álvaro Allén
  */
+
+@Service
 public class PaisServiceImp implements PaisService{
 
     @Autowired

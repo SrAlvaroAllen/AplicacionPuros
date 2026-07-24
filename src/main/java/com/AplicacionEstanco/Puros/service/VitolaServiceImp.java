@@ -4,11 +4,13 @@ import com.AplicacionEstanco.Puros.entity.Vitola;
 import com.AplicacionEstanco.Puros.repository.VitolaRepository;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author Álvaro Allén
  */
+@Service
 public class VitolaServiceImp implements VitolaService{
 
     @Autowired

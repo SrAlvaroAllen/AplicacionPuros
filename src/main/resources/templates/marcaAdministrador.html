@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Administrador de Marcas</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+    
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="webroot/images/logoInicio.png" alt="Logo LA CAVA">
+                <span>LA CAVA</span>
+            </div>
+            <div class="header-buttons">
+                <a th:href="@{/admin}" class="btnSecundario">Volver</a>
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class=logout-button>Cerrar sesión</button>
+                </form>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="admin-header">
+            <div class="admin-title">
+                <h1>Panel de administración de Marca</h1>
+            </div>
+        </section>
+        <section class="table-section">
+            <div class="table-toolbar">
+                <form method="get" class="table-search">
+                    <input type="search" name="nombre" placeholder="Buscar una marca...">
+                    <button type="submit">Buscar</button>
+                </form>
+                <a th:href="@{/marca/nueva}" class="btn-add">Añadir marca</a>
+            </div>
+            <div class="table-container">
+                <table class="cigar-table">
+                    <thead>
+                        <tr>
+                            <th>Marca</th>
+                            <th>Nº Puros</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr th:each="marca : ${marcas}">
+                            <td th:text="${marca.nombre}"></td>
+                            <td></td>
+                            <td class="actions">
+                                <a th:href="@{/marca/editar}" class="edit-button">Editar</a>
+                                <a th:href="@{/marca/eliminar}" class="delete-button">Eliminar</a>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-container">
+            <p>
+                “Un buen puro es una conversación entre el tiempo,
+                la tierra y el hombre.”
+            </p>
+        </div>
+    </footer>
+</body>
+</html>

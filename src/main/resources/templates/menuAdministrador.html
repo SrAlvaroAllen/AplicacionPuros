@@ -28,7 +28,11 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
 
                 <span>LA CAVA</span>
             </a>
-
+            <div class="entity-container">
+                <a th:href="@{/marca}" class="btnEntidad">Marca</a>
+                <a th:href="@{/pais}" class="btnEntidad">País</a>
+                <a th:href="@{/vitola}" class="btnEntidad">Vitola</a>
+            </div>
             <form th:action="@{/logout}" method="post">
                 <button type="submit" class="logout-button">Cerrar sesión</button>
             </form>
@@ -47,7 +51,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                     <input type="search" name="nombre" placeholder="Buscar un puro...">
                     <button type="submit">Buscar</button>
                 </form>
-                <a class="primary-button">Añadir puro</a>
+                <a th:href="@{/admin/nuevo}" class="btn-add">Añadir puro</a>
             </div>
             <div class="table-container">
                 <table class="cigar-table">
@@ -67,8 +71,8 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                             <td>País</td>
                             <td>Precio</td>
                             <td class="actions">
-                                <a class="edit-button">Editar</a>
-                                <a class="delete-button">Eliminar</a>
+                                <a th:href="@{/admin/editar}" class="edit-button">Editar</a>
+                                <a th:href="@{/admin/eliminar}" class="delete-button">Eliminar</a>
                             </td>
                         </tr>
                     </tbody>
@@ -79,7 +83,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
     <footer>
         <div class="footer-container">
             <p>
-                “Un buen puro es una conversación enthe el tiempo,
+                “Un buen puro es una conversación entre el tiempo,
                 la tierra y el hombre.”
             </p>
         </div>

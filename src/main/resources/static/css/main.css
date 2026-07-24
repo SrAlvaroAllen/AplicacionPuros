@@ -116,14 +116,12 @@ footer{
 
 .logo span{
     font-size: 2rem;
-    font-family: "Playfair Display", serif;
     font-weight: 600;
 }
 
 /* BOTÓN */
 
 .login-button{
-    font-family: "Playfair Display", serif;
     padding: 12px 22px;
     border: 1px solid var(--gold);
     border-radius: 12px;
@@ -423,7 +421,6 @@ footer{
 .login-card h1{
     text-align: center;
     margin-bottom: 10px;
-    font-family: "Playfair Display", serif;
     color: var(--text-primary);
 }
 
@@ -551,7 +548,6 @@ footer{
 }
 
 .admin-title h1{
-    font-family: "Playfair Display", serif;
     font-size: 2.2rem;
     color: var(--text-primary);
     margin-bottom: 10px;
@@ -650,6 +646,26 @@ footer{
     gap: 10px;
 }
 
+.btn-add{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 48px;
+    padding: 0 22px;
+    background: #2C2C2C;
+    color: #F5F5F5;
+    border: none;
+    border-radius: var(--radius);
+    font-size: .95rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all .25s ease;
+}
+
+.btn-add:hover{
+    transform: translateY(-3px);
+}
+
 .edit-button{
     color: var(--gold);
     text-decoration: none;
@@ -660,6 +676,67 @@ footer{
     text-decoration: none;
 }
 
+/* Botones de administración de Marca, Vitola y País */
+.entity-container{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    margin: 40px 0;
+    flex-wrap: wrap; 
+}
+
+.btnEntidad{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 96px;
+    height: 42px;
+    background-color: #1D1D1D;
+    color: #F5F5F5;
+    border: 2px solid #B08D57;
+    border-radius: 10px;
+    font-size: 1.15rem;
+    font-weight: 600;
+    text-decoration: none;
+    letter-spacing: 1px;
+    transition: all .25s ease;
+    cursor: pointer;
+}
+
+.btnEntidad:hover{
+    background-color: #B08D57;
+    color: #111111;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(176, 141, 87, .35);
+}
+
+
+/* Mantenimiento de Marcas */
+
+.titulo{
+    width: 90%;
+    max-width: 1400px;
+    margin: 40px auto 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.titulo h1{
+    background: #B08D57;
+    color: #111111;
+    padding: 12px 22px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: .25s;
+}
+
+.btnPrincipal:hover{
+    background: #C8A46A;
+    transform: translateY(-2px);
+}
 /* ===================================
    RESPONSIVE - TABLET VERTICAL
 =================================== */

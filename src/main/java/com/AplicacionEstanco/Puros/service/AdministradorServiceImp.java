@@ -3,11 +3,13 @@ package com.AplicacionEstanco.Puros.service;
 import com.AplicacionEstanco.Puros.entity.Administrador;
 import com.AplicacionEstanco.Puros.repository.AdministradorRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
 
 /**
  *
  * @author Álvaro Allén
  */
+@Service
 public class AdministradorServiceImp implements AdministradorService{
 
     @Autowired
