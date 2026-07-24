@@ -23,7 +23,7 @@
             <div class="header-buttons">
                 <a th:href="@{/admin}" class="btnSecundario">Volver</a>
                 <form th:action="@{/logout}" method="post">
-                    <button type="submit" class=logout-button>Cerrar sesión</button>
+                    <button type="submit" class="logout-button">Cerrar sesión</button>
                 </form>
             </div>
         </div>
@@ -40,7 +40,7 @@
                     <input type="search" name="nombre" placeholder="Buscar una marca...">
                     <button type="submit">Buscar</button>
                 </form>
-                <a th:href="@{/marca/nueva}" class="btn-add">Añadir marca</a>
+                <a th:href="@{/marca/crear}" class="btn-add">Añadir marca</a>
             </div>
             <div class="table-container">
                 <table class="cigar-table">
