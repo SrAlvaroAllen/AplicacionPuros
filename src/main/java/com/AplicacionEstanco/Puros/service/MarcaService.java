@@ -63,9 +63,11 @@ public interface MarcaService {
     public void eliminarMarca(Long idMarca);
     
     /**
+     * Comprueba si ya existe una marca registrada con el nombre indicado.
      * 
-     * @param nombre
-     * @return 
+     * @param nombre Nombre de la marca que se desea comprobar.
+     * @return {@code true} si existe una marca con ese nombre;
+     * {@code false} en caso contrario.
      */
     public boolean existeMarca(String nombre);
 }

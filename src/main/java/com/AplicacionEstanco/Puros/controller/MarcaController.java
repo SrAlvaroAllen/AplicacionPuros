@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.AplicacionEstanco.Puros.controller;
 
 import com.AplicacionEstanco.Puros.entity.Marca;
@@ -24,7 +20,14 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 /**
- *
+ * Controlador encargado de gestionar todas las operaciones relacionadas con
+ * las marcas de puro.
+ * 
+ * <p>
+ * Permite listar, buscar, crear, editar y eliminar marcas desde la interfaz 
+ * de administración.
+ * </p>
+ * 
  * @author Álvaro Allén
  */
 
@@ -35,6 +38,16 @@ public class MarcaController {
     @Autowired
     private MarcaService marcaService;
     
+    /**
+     * Muestra el listado de marcas con soporte para búsqueda (filtrado) y paginación.
+     * 
+     * @param modelo Modelo utilizado para enviar los datos a la vista.
+     * @param busqueda Texto utilizado para filtrar las marcas por nombre. Puede ser 
+     * {@code null}.
+     * @param pageable Información de la página solicitada (número de página, tamaño 
+     * y ordenación).
+     * @return Nombre de la vista que muestra el listado de marcas.
+     */
     @GetMapping
     public String mostrarMarcas(Model modelo, @RequestParam(required = false) String busqueda, @PageableDefault(size = 5) Pageable pageable){
         
@@ -47,6 +60,13 @@ public class MarcaController {
         return "marcaAdministrador";
     }
     
+    /**
+     * Muestra el formulario para registrar una nueva marca.
+     * 
+     * @param modelo Modelo utilizado para enviar un objeto vacío de tipo
+     * {@link Marca} a la vista.
+     * @return Nombre de la vista del formulario de registro.
+     */
     @GetMapping("/crear")
     public String mostrarRegistroLibro(Model modelo){
         
@@ -54,13 +74,26 @@ public class MarcaController {
         return "registroMarca";
     }
     
+    /**
+     * Procesa el envió del formulario de creación de una nueva marca.
+     * <p>
+     * Si existen errores de validación o la marca ya existe, vuelve 
+     * a mostrar el formulario con los mensajes de error correspondiente.
+     * </p>
+     * 
+     * @param marca Marca recibida desde el formulario.
+     * @param result Resultado de la validación de los datos introducidos.
+     * @param redirectAttributes Atributos utilizados en una posible redirección.
+     * @param modelo Modelo utilizado para devolver los datos a la vista.
+     * @return Redirección al listado de marcas si la operacion es correcta 
+     * o la vista del formulario en caso de error.
+     */
     @PostMapping("/crear")
     public String registrarMarca(@Valid @ModelAttribute Marca marca, BindingResult result, RedirectAttributes redirectAttributes, Model modelo){
         
         modelo.addAttribute("marca", marca);
         
         try{
-            System.out.println("Nombre: '" + marca.getNombre() + "'");
             if(result.hasErrors()){
                 return "registroMarca";
             }
@@ -73,6 +106,13 @@ public class MarcaController {
         }
     }
     
+    /**
+     * Muestra el formulario de edición de una marca existente.
+     * 
+     * @param modelo Modelo utilizado para enviar la marca a la vista.
+     * @param idMarca Identificador de la marca que se desea editar.
+     * @return Nombre de la vista del formulario de edición.
+     */
     @GetMapping("/editar/{idMarca}")
     public String mostrarEditarMarca(Model modelo, @PathVariable Long idMarca){
         
@@ -82,6 +122,21 @@ public class MarcaController {
         return "editarMarca";
     }
     
+    /**
+     * Procesa la modificación de una marca existente.
+     * <p>
+     * Si la validación falla o se produce un error durante la actualización,
+     * se vuelve a mostrar el formulario de edición.
+     * </p>
+     * 
+     * @param idMarca Identificador de la marca que se desea modificar.
+     * @param marca Marca con los datos actualizados.
+     * @param result Resultado de la validación.
+     * @param redirectAttributes Atributos utilizados en una posible redirección.
+     * @param modelo Modelo utilizado para enviar los datos a la vista.
+     * @return Redirección al listado de marcas si la operación finaliza 
+     * correctamente o la vista de edición en caso de error.
+     */
     @PostMapping("/editar/{idMarca}")
     public String editarMarca(@PathVariable Long idMarca, @ModelAttribute Marca marca, BindingResult result, RedirectAttributes redirectAttributes, Model modelo){
         modelo.addAttribute("marca", marca);
@@ -98,6 +153,18 @@ public class MarcaController {
         }
     }
     
+    /**
+     * Elimina una marca y mantiene al usuario en una página válida del listado.
+     * <p>
+     * Si tras la eliminación la página actual queda vacía, se redirige a la 
+     * página anterior.
+     * </p>
+     * 
+     * @param idMarca Identificador de la marca que se desea eliminar.
+     * @param page Número de la página actual del listado.
+     * @param busqueda Texto utilizado como filtro de búsqueda.
+     * @return Redirección al listado de marcas con la página correspondiente.
+     */
     @PostMapping("/eliminar/{idMarca}")
     public String eliminarMarca(@PathVariable Long idMarca, @RequestParam(defaultValue = "0") int page, @RequestParam String busqueda){
         

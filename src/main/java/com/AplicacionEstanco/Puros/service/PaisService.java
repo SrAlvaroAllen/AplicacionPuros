@@ -2,6 +2,8 @@ package com.AplicacionEstanco.Puros.service;
 
 import com.AplicacionEstanco.Puros.entity.Pais;
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 /**
  * Define las operaciones de negocio relacionadas con la gestión de países.
@@ -16,6 +18,17 @@ public interface PaisService {
      * @return lista con todos los países.
      */
     public List<Pais> listarPaises();
+    
+    /**
+     * Obtiene una lista paginada con los paises correspondientes 
+     * a la búsqueda.
+     * 
+     * @param busqueda Nombre del país que se quiere buscar.
+     * @param pageable Información de la paginación de la lista.
+     * @return lista paginada de los paises cuyo nombre coincida 
+     * con la búsqueda.
+     */
+    public Page<Pais> buscarPaises(String busqueda, Pageable pageable);
     
     /**
      * Busca un país a partir de su identificador.
@@ -37,17 +50,24 @@ public interface PaisService {
      * Actualiza la información de un país existente.
      * 
      * @param idPais identificador único del pais a editar.
-     * @param pais objeto con los nuevos datos del país.
+     * @param paisEditado objeto con los nuevos datos del país.
      * @return el país actualizado.
      */
-    public Pais editarPais(Long idPais, Pais pais);
+    public Pais editarPais(Long idPais, Pais paisEditado);
     
     /**
      * Elimina un país a partir de su identificador.
      * 
      * @param idPais identificador del país que se desea eliminar.
-     * @return {@code true} si el país se ha eliminado correctamente,
-     *         {@code false} en caso contrario.
      */
-    public boolean eliminarPais(Long idPais);
+    public void eliminarPais(Long idPais);
+    
+    /**
+     * Comprueba si ya existe un país registrado con el nombre indicado.
+     * 
+     * @param nombre Nombre del país que se desea comprobar.
+     * @return {@code true} si existe un país con ese nombre;
+     * {@code false} en caso contrario.
+     */
+    public boolean existePais(String nombre);
 }
