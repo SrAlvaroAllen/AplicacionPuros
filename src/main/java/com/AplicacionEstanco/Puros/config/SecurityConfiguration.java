@@ -36,7 +36,7 @@ public class SecurityConfiguration{
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http.authorizeHttpRequests(auth -> auth.requestMatchers("/", "/login", "/css/**", "/webroot/**", "/js/**").permitAll().anyRequest().authenticated())
-                .formLogin(form -> form.loginPage("/login").defaultSuccessUrl("/admin", false).failureUrl("/login?error=true").permitAll())
+                .formLogin(form -> form.loginPage("/login").defaultSuccessUrl("/admin", true).failureUrl("/login?error").permitAll())
                 .logout(logout -> logout.logoutUrl("/logout").logoutSuccessUrl("/").invalidateHttpSession(true).deleteCookies("JSESSIONID").permitAll());
         
         return http.build();
