@@ -1,0 +1,93 @@
+/* Formulario de creacion y editado*/
+.form-card{
+    width: 90%;
+    max-width: 550px;
+    margin: 60px auto;
+    padding: 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: 0 10px 25px rgba(0,0,0,.35);
+}
+
+.form-card h1{
+    margin-bottom: 10px;
+    color: var(--text-primary);
+    text-align: center;
+    font-size: 2rem;
+}
+
+.form-group{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.form-group label{
+    color: var(--text-primary);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.form-group input{
+    height: 48px;
+    padding: 0 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: var(--surface-light);
+    color: var(--text-primary);
+    outline: none;
+    transition: .25s;
+}
+
+.form-group input::placeholder{
+    color: var(--text-secondary);
+}
+
+.form-group input:focus{
+    border-color: var(--accent);
+    box-shadow: 0 0 8px rgba(176,141,87,.25);
+}
+
+.form-buttons{
+    display: flex;
+    justify-content: flex-end;
+    gap: 15px;
+}
+
+.btn-save{
+    min-width: 120px;
+    height: 45px;
+    border: none;
+    border-radius: var(--radius);
+    background: var(--accent);
+    color: var(--text-primary);
+    font-weight: 600;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.btn-save:hover{
+    transform: translateY(-2px);
+}
+
+.btn-cancel{
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 120px;
+    height: 45px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: transparent;
+    color: var(--text-primary);
+    text-decoration: none;
+    transition: .25s;
+}
+
+.btn-cancel:hover{
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-2px);
+}

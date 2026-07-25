@@ -1,8 +1,4 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
--->
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <title>Registro de Marca</title>
@@ -16,6 +12,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
           rel="stylesheet">
 
     <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/formulario.css}">
 </head>
 <body>
     <header>
@@ -40,7 +37,11 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                     <label for="nombre">Nombre</label>
                     <input id="nombre" type="text" th:field="*{nombre}" placeholder="Nombre de la marca..." required>
                 </div>
-                <div clas="form-buttons">
+                <div class="text-danger"
+                    th:if="${#fields.hasErrors('nombre')}"
+                    th:errors="*{nombre}">
+                </div>
+                <div class="form-buttons">
                     <a th:href="@{/marca}" class="btn-cancel">Cancelar</a>
                     <button type="submit" class="btn-save">Guardar</button>
                 </div>

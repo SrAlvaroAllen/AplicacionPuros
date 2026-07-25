@@ -12,6 +12,7 @@
           rel="stylesheet">
     
     <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/mtos.css}">
 </head>
 <body>
     <header>
@@ -36,8 +37,8 @@
         </section>
         <section class="table-section">
             <div class="table-toolbar">
-                <form method="get" class="table-search">
-                    <input type="search" name="nombre" placeholder="Buscar una marca...">
+                <form method="get" class="table-search" th:action="@{/marca}">
+                    <input type="search" name="busqueda" placeholder="Buscar una marca..." th:value="${busqueda}">
                     <button type="submit">Buscar</button>
                 </form>
                 <a th:href="@{/marca/crear}" class="btn-add">Añadir marca</a>
@@ -56,12 +57,45 @@
                             <td th:text="${marca.nombre}"></td>
                             <td></td>
                             <td class="actions">
-                                <a th:href="@{/marca/editar}" class="edit-button">Editar</a>
-                                <a th:href="@{/marca/eliminar}" class="delete-button">Eliminar</a>
+                                <a th:href="@{/marca/editar/{idMarca}(idMarca=${marca.idMarca})}" class="edit-button">Editar</a>
+                                <form method="post" th:action="@{/marca/eliminar/{idMarca}(idMarca=${marca.idMarca})}">
+                                    <input type="hidden" name="page" th:value="${pagina.number}">
+                                    <input type="hidden" name="busqueda" th:value="${busqueda}">
+                                    <button type="submit" class="delete-button">Eliminar</button>
+                                </form>
                             </td>
                         </tr>
                     </tbody>
                 </table>
+            </div>
+            <div class="pagination-container">
+
+                <a class="pagination-btn"
+                   th:if="${pagina.hasPrevious()}"
+                   th:href="@{/marca(
+                        page=${pagina.number - 1},
+                        busqueda=${busqueda}
+                   )}">
+
+                    ← Anterior
+
+                </a>
+
+                <span class="pagination-page"
+                      th:text="${pagina.number + 1}">
+                </span>
+
+                <a class="pagination-btn"
+                   th:if="${pagina.hasNext()}"
+                   th:href="@{/marca(
+                        page=${pagina.number + 1},
+                        busqueda=${busqueda}
+                   )}">
+
+                    Siguiente →
+
+                </a>
+
             </div>
         </section>
     </main>

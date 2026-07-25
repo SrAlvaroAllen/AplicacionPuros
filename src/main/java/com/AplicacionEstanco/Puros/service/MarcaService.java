@@ -2,6 +2,8 @@ package com.AplicacionEstanco.Puros.service;
 
 import com.AplicacionEstanco.Puros.entity.Marca;
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 /**
  * Define las operaciones de negocio relacionadas con la gestión de marcas.
@@ -16,6 +18,17 @@ public interface MarcaService {
      * @return lista con todas las marcas.
      */
     public List<Marca> listarMarcas();
+    
+    /**
+     * Obtiene una lista paginada con las marcas correspondientes
+     * a la busqueda.
+     * 
+     * @param busqueda nombre de la marca que se quiere buscar
+     * @param pageable paginación de la lista
+     * @return lista paginada de marcas cuyo nombre coincida con 
+     * la busqueda.
+     */
+    public Page<Marca> buscarMarcas(String busqueda, Pageable pageable);
     
     /**
      * Busca una marca a partir de su identificador.
@@ -46,8 +59,13 @@ public interface MarcaService {
      * Elimina una marca a partir de su identificador.
      * 
      * @param idMarca identificador de la marca que se desea eliminar
-     * @return {@code true} si la marca se ha eliminado correctamente,
-     *         {@code false} en caso contrario.
      */
-    public boolean eliminarMarca(Long idMarca);
+    public void eliminarMarca(Long idMarca);
+    
+    /**
+     * 
+     * @param nombre
+     * @return 
+     */
+    public boolean existeMarca(String nombre);
 }
