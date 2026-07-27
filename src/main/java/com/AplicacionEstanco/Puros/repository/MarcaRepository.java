@@ -26,6 +26,7 @@ public interface MarcaRepository extends JpaRepository<Marca, Long>{
      * devuelve todas las marcas. En caso contrario, realiza una búsqueda 
      * parcial sin distinguir entre mayúsculas y minúsculas.
      * </p>
+     * 
      * @param busqueda Texto utilizado para filtrar las marcas por su nombre.
      * Puede ser {@code null} o vacío.
      * @param pageable Información de la paginación y ordenación de los 
@@ -41,7 +42,7 @@ public interface MarcaRepository extends JpaRepository<Marca, Long>{
     /**
      * Comprueba si ya existe una marca con el nombre indicado.
      * 
-     * @param nombre Nombre de la marca se desea comprobar.
+     * @param nombre Nombre de la marca que se desea comprobar.
      * @return {@code true} si existe una marca con ese nombre;
      * {@code false} en caso contrario.
      */

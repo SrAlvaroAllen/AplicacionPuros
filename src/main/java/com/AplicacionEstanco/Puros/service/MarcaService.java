@@ -21,12 +21,12 @@ public interface MarcaService {
     
     /**
      * Obtiene una lista paginada con las marcas correspondientes
-     * a la busqueda.
+     * a la búsqueda.
      * 
-     * @param busqueda nombre de la marca que se quiere buscar
-     * @param pageable paginación de la lista
+     * @param busqueda nombre de la marca que se quiere buscar.
+     * @param pageable paginación de la lista.
      * @return lista paginada de marcas cuyo nombre coincida con 
-     * la busqueda.
+     * la búsqueda.
      */
     public Page<Marca> buscarMarcas(String busqueda, Pageable pageable);
     

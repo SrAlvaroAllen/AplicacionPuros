@@ -2,6 +2,8 @@ package com.AplicacionEstanco.Puros.service;
 
 import com.AplicacionEstanco.Puros.entity.Vitola;
 import java.util.List;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 
 /**
  * Define las operaciones de negocio relacionadas con la gestión de vitolas.
@@ -16,6 +18,16 @@ public interface VitolaService {
      * @return lista con todas las vitolas.
      */
     public List<Vitola> listarVitolas();
+    
+    /**
+     * Obtiene una lista paginada con las vitolas correspondientes
+     * a la búsqueda.
+     * 
+     * @param busqueda Nombre de la marca que se quiere buscar.
+     * @param pageable Paginación de la lista.
+     * @return Lista paginada de marcas cuyo nombre coincida con la búsqueda.
+     */
+    public Page<Vitola> buscarVitolas(String busqueda, Pageable pageable);
     
     /**
      * Busca una vitola a partir de su identificador.
@@ -46,8 +58,15 @@ public interface VitolaService {
      * Elimna una vitola a partir de su identificador.
      * 
      * @param idVitola identificador de la vitola que se desea eliminar.
-     * @return {@code true} si la vitola se ha eliminado correctamente,
-     *         {@code false} en caso contrario.
      */
-    public boolean eliminarVitola(Long idVitola);
+    public void eliminarVitola(Long idVitola);
+    
+    /**
+     * Comprueba si ya existe una vitola registrada con el nombre indicado.
+     * 
+     * @param nombre Nombre de la vitola que se desea comprobar.
+     * @return {@code true} si existe una vitola con ese nombre;
+     * {@code false} en caso contrario.
+     */
+    public boolean existeVitola(String nombre);
 }

@@ -68,7 +68,7 @@ public class MarcaController {
      * @return Nombre de la vista del formulario de registro.
      */
     @GetMapping("/crear")
-    public String mostrarRegistroLibro(Model modelo){
+    public String mostrarRegistroMarca(Model modelo){
         
         modelo.addAttribute("marca", new Marca());
         return "registroMarca";
@@ -139,6 +139,7 @@ public class MarcaController {
      */
     @PostMapping("/editar/{idMarca}")
     public String editarMarca(@PathVariable Long idMarca, @ModelAttribute Marca marca, BindingResult result, RedirectAttributes redirectAttributes, Model modelo){
+        
         modelo.addAttribute("marca", marca);
         
         try{
