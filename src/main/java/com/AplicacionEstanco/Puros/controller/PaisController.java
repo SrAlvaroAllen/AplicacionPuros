@@ -69,7 +69,7 @@ public class PaisController {
     @GetMapping("/crear")
     public String mostrarRegistroPais(Model modelo){
         
-        modelo.addAttribute("marca", new Pais());
+        modelo.addAttribute("pais", new Pais());
         return "registroPais";
     }
     

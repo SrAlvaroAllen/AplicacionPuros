@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Registro de Vitola</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/formulario.css}">
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <img src="webroot/images/logoInicio.png" alt="Logo LA CAVA">
+                <span>LA CAVA</span>
+            </div>
+            <div class="header-buttons">
+                <a th:href="@{/vitola}" class="btnSecondario">Volver</a>
+                <form th:action="@{/logout}" method="post">
+                    <button type="submit" class="logout-button">Cerrar sesión</button>
+                </form>
+            </div>
+        </div>
+    </header>
+    <main>
+        <section class="form-card">
+            <h1>Nueva Marca</h1>
+            <form th:action="@{/vitola/crear}" th:object="${vitola}" method="post">
+                <div class="form-group">
+                    <label for="nombre">Nombre</label>
+                    <input id="nombre" type="text" th:field="*{nombre}" placeholder="Nombre de la vitola..." required>
+                </div>
+                <div class="text-danger"
+                    th:if="${#fields.hasErrors('nombre')}"
+                    th:errors="*{nombre}">
+                </div>
+                <div class="form-buttons">
+                    <a th:href="@{/vitola}" class="btn-cancel">Cancelar</a>
+                    <button type="submit" class="btn-save">Guardar</button>
+                </div>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <div class="footer-container">
+            <p>
+                “Un buen puro es una conversación entre el tiempo,
+                la tierra y el hombre.”
+            </p>
+        </div>
+    </footer>
+</body>
+</html>
