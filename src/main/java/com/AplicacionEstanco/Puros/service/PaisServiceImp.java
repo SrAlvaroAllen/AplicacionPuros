@@ -79,5 +79,11 @@ public class PaisServiceImp implements PaisService{
         
         return paisRepository.existsByNombre(nombre);
     }
+
+    @Override
+    public long contarPuros(Long idPais) {
+        
+        return paisRepository.contarPuros(idPais);
+    }
     
 }

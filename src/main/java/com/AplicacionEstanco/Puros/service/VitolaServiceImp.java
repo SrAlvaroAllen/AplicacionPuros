@@ -81,5 +81,11 @@ public class VitolaServiceImp implements VitolaService{
         
         return vitolaRepository.existsByNombre(nombre);
     }
+
+    @Override
+    public long contarPuros(Long idVitola) {
+        
+        return vitolaRepository.contarPuros(idVitola);
+    }
     
 }

@@ -47,4 +47,17 @@ public interface MarcaRepository extends JpaRepository<Marca, Long>{
      * {@code false} en caso contrario.
      */
     Boolean existsByNombre(String nombre);
+    
+    /**
+     * Obtiene el número de puros asociados a una marca.
+     * 
+     * @param idMarca Identificador de la marca.
+     * @return Número de puros pertenecientes a la marca.
+     */
+    @Query("""
+           SELECT COUNT(p)
+                  FROM Puro p
+                  WHERE p.marca.idMarca = :idMarca
+           """)
+    long contarPuros(@Param("idMarca") Long idMarca);
 }

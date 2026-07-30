@@ -82,4 +82,10 @@ public class MarcaServiceImp implements MarcaService{
         
         return marcaRepository.existsByNombre(nombre);
     }
+
+    @Override
+    public long contarPuros(Long idMarca) {
+        
+        return marcaRepository.contarPuros(idMarca);
+    }
 }

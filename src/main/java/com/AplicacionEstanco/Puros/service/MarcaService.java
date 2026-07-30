@@ -70,4 +70,12 @@ public interface MarcaService {
      * {@code false} en caso contrario.
      */
     public boolean existeMarca(String nombre);
+    
+    /**
+     * Obtiene el número de puros asociados a una marca.
+     * 
+     * @param idMarca Identificador de la marca.
+     * @return Número de puros de la marca.
+     */
+    long contarPuros(Long idMarca);
 }

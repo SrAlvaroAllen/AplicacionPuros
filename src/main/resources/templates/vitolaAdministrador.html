@@ -55,7 +55,7 @@
                     <tbody>
                         <tr th:each="vitola : ${vitolas}">
                             <td th:text="${vitola.nombre}"></td>
-                            <td></td>
+                            <td th:text="${#lists.size(vitola.puros)}"></td>
                             <td class="actions">
                                 <a th:href="@{/vitola/editar/{idVitola}(idVitola=${vitola.idVitola})}" class="edit-button">Editar</a>
                                 <form method="post" th:action="@{/vitola/eliminar/{idVitola}(idVitola=${vitola.idVitola})}">

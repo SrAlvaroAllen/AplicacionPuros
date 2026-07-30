@@ -69,4 +69,12 @@ public interface VitolaService {
      * {@code false} en caso contrario.
      */
     public boolean existeVitola(String nombre);
+    
+    /**
+     * Obtiene el número de puros asociados a una vitola.
+     * 
+     * @param idVitola Identificador de la vitola.
+     * @return Número de puros de la vitola.
+     */
+    long contarPuros(Long idVitola);
 }

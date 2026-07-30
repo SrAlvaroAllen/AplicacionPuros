@@ -47,4 +47,17 @@ public interface VitolaRepository extends JpaRepository<Vitola, Long>{
      * {@code false} en caso contrario.
      */
     Boolean existsByNombre(String nombre);
+    
+    /**
+     * Obtiene el número de puros asociados a una Vitola.
+     * 
+     * @param idVitola Identificador de la vitola.
+     * @return Número de puros pertenecientes a la vitola.
+     */
+    @Query("""
+           SELECT COUNT(p)
+                  FROM Puro p
+                  WHERE p.vitola.idVitola = :idVitola
+           """)
+    long contarPuros(@Param("idVitola") Long idVitola);
 }

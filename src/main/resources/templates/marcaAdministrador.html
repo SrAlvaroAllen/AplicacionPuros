@@ -15,6 +15,7 @@
     <link rel="stylesheet" th:href="@{/css/mtos.css}">
 </head>
 <body>
+    <p th:text="${numeroPuros}"></p>
     <header>
         <div class="header-container">
             <div class="logo">
@@ -55,7 +56,7 @@
                     <tbody>
                         <tr th:each="marca : ${marcas}">
                             <td th:text="${marca.nombre}"></td>
-                            <td></td>
+                            <td th:text="${#lists.size(marca.puros)}"></td>
                             <td class="actions">
                                 <a th:href="@{/marca/editar/{idMarca}(idMarca=${marca.idMarca})}" class="edit-button">Editar</a>
                                 <form method="post" th:action="@{/marca/eliminar/{idMarca}(idMarca=${marca.idMarca})}">

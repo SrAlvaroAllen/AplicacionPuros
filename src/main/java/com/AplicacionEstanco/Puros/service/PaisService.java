@@ -70,4 +70,12 @@ public interface PaisService {
      * {@code false} en caso contrario.
      */
     public boolean existePais(String nombre);
+    
+    /**
+     * Obtiene el número de puros asociados a un país.
+     * 
+     * @param idPais Identificador del país.
+     * @return Número de puros del país.
+     */
+    long contarPuros(Long idPais);
 }

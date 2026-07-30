@@ -49,4 +49,17 @@ public interface PaisRepository extends JpaRepository<Pais, Long>{
      * {@code false} en caso contrario.
      */
     Boolean existsByNombre(String nombre);
+    
+    /**
+     * Obtiene el número de puros asociados a un país.
+     * 
+     * @param idPais Identificador del país.
+     * @return Número de puros pertenecientes al país.
+     */
+    @Query("""
+           SELECT COUNT(p)
+                  FROM Puro p
+                  WHERE p.pais.idPais = :idPais
+           """)
+    long contarPuros(@Param("idPais") Long idPais);
 }
