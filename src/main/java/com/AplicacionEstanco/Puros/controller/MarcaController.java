@@ -3,8 +3,6 @@ package com.AplicacionEstanco.Puros.controller;
 import com.AplicacionEstanco.Puros.entity.Marca;
 import com.AplicacionEstanco.Puros.service.MarcaService;
 import jakarta.validation.Valid;
-import java.util.HashMap;
-import java.util.Map;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;

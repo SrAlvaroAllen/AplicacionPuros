@@ -62,5 +62,11 @@ public class PuroServiceImp implements PuroService{
     public Puro modificarEstadoPuro(Long idPuro, Estado nuevoEstado) {
         throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
     }
+
+    @Override
+    public boolean existePuro(String nombre) {
+        
+        return puroRepository.existsByNombre(nombre);
+    }
     
 }

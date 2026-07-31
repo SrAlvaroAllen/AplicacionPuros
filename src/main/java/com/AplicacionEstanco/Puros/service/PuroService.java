@@ -75,4 +75,13 @@ public interface PuroService {
      * @return el puro con el estado actualizado.
      */
     public Puro modificarEstadoPuro(Long idPuro, Estado nuevoEstado);
+    
+    /**
+     * Comprueba si ya existe un puro registrado con el nombre indicado.
+     * 
+     * @param nombre Nombre del puro que se desea comprobar.
+     * @return {@code true} si existe un puro con ese nobmre;
+     * {@code false} en caso contrario.
+     */
+    public boolean existePuro(String nombre);
 }
