@@ -39,13 +39,12 @@ public class PanelAdminController {
     private PuroService puroService;
     
     /**
-     * Función mostrarPanelAdministrador
+     * Muestra el listado de puros con soporte para búsqueda (filtrado) y paginación.
      * 
-     * Muestra la página de administración después de 
-     * superar el login correctamente.
-     * Actua en la ruta "/admin".
-     * 
-     * @return String devuelve el nombre de la página HTML.
+     * @param modelo
+     * @param busqueda
+     * @param pageable
+     * @return Nombre de la vista que muestra el listado de puros.
      */
     @GetMapping()
     public String mostrarPanelAdministrador(Model modelo, @RequestParam(required = false) String busqueda, @PageableDefault(size = 5) Pageable pageable){
@@ -53,6 +52,13 @@ public class PanelAdminController {
         return "menuAdministrador";
     }
     
+    /**
+     * Muestra el formulario para registrar un nuevo puro.
+     * 
+     * @param modelo Modelo utilizado para enviar un objeto vacío de tipo
+     * {@link Puro} a la vista.
+     * @return Nombre de la vista del formulario de registro.
+     */
     @GetMapping("/crear")
     public String mostrarRegistroPuro(Model modelo){
         
@@ -60,6 +66,20 @@ public class PanelAdminController {
         return "registroPuro";
     }
     
+    /**
+     * Procesa el envio del formulario de creación de un nuevo puro.
+     * <p>
+     * Si existen errores de validación o la marca ya existe, vuelve
+     * a mostrar el formulario con los mensajes de error correspondiente.
+     * </p>
+     * 
+     * @param puro Puro recibido desde el formulario.
+     * @param result Resultado de la validación de los datos introducidos.
+     * @param redirectAttributes Atributos utilizados en una posible redirección.
+     * @param modelo Modelo utilizado para devolver los datos a la vista.
+     * @return Redirección al listado de puros si la operación es correcta
+     * o la vista del formulario en caso de error.
+     */
     @PostMapping("/crear")
     public String registrarPuro(@Valid @ModelAttribute Puro puro, BindingResult result, RedirectAttributes redirectAttributes, Model modelo){
         
@@ -78,6 +98,13 @@ public class PanelAdminController {
         }
     }
     
+    /**
+     * Muestra el formulario de edición de un puro existente.
+     * 
+     * @param modelo Modelo utilizado para enviar el puro a la vista.
+     * @param idPuro Identificador del puro que se desea editar.
+     * @return Nombre de la vista del formulario de edición.
+     */
     @GetMapping("/editar/{idPuro}")
     public String mostrarEdicionPuro(Model modelo, @PathVariable Long idPuro){
         
@@ -87,6 +114,21 @@ public class PanelAdminController {
         return "editarPuro";
     }
     
+    /**
+     * Procesa la información de un puro existente.
+     * <p>
+     * Si la validación falla o se produce un error durante la actualización,
+     * se vuelve a mostrar el formulario de edición.
+     * </p>
+     * 
+     * @param idPuro Identificador del puro que se desea modificar.
+     * @param puro Puro con los datos actualizados.
+     * @param result Resultado de la validación
+     * @param redirectAttribute Atributos utilizados en una posible redirección.
+     * @param modelo Modelo utilizado para enviar los datos a la vista.
+     * @return Redirección al listado de puros si la operación finaliza 
+     * correctamente o la vista de edición en caso de error.
+     */
     @PostMapping("/editar/{idPuro}")
     public String editarPuro(@PathVariable Long idPuro, @ModelAttribute Puro puro, BindingResult result, RedirectAttributes redirectAttribute, Model modelo){
         
@@ -104,6 +146,18 @@ public class PanelAdminController {
         }
     }
     
+    /**
+     * Elimina un puro y mantiene al usuario en una página válida del listado.
+     * <p>
+     * Si tras la eliminación la página actual queda vacía, se redirige a la 
+     * página anterior.
+     * </p>
+     * 
+     * @param idPuro Identificador de la marca que se desea eliminar.
+     * @param page Número de la página actual del listado.
+     * @param busqueda Texto utilizado como filtro de búsqueda.
+     * @return Redirección al listado de marcas con la página correspondiente.
+     */
     @PostMapping("/eliminar/{idPuro}")
     public String eliminarPuro(@PathVariable Long idPuro, @RequestParam(defaultValue = "0") int page, @RequestParam String busqueda){
         
