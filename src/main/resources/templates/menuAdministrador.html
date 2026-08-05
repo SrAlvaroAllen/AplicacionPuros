@@ -51,7 +51,7 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                     <input type="search" name="nombre" placeholder="Buscar un puro...">
                     <button type="submit">Buscar</button>
                 </form>
-                <a th:href="@{/admin/nuevo}" class="btn-add">Añadir puro</a>
+                <a th:href="@{/admin/crear}" class="btn-add">Añadir puro</a>
             </div>
             <div class="table-container">
                 <table class="cigar-table">
@@ -65,11 +65,11 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td>Nombre</td>
-                            <td>Marca</td>
-                            <td>País</td>
-                            <td>Precio</td>
+                        <tr th:each="puro : ${puros}">
+                            <td th:text="${puro.nombre}"></td>
+                            <td th:text="${puro.marca.nombre}"></td>
+                            <td th:text="${puro.pais.nombre}"></td>
+                            <td th:text="${puro.precio}"></td>
                             <td class="actions">
                                 <a th:href="@{/admin/editar}" class="edit-button">Editar</a>
                                 <a th:href="@{/admin/eliminar}" class="delete-button">Eliminar</a>

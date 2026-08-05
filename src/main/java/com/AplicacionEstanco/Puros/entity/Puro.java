@@ -11,6 +11,8 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 /**
  * Representa los puros existentes en el catálogo del estanco.
@@ -49,14 +51,16 @@ public class Puro {
      * Diametro del puro medido en milímetros.
      */
     @Column(name = "Cepo")
-    @NotBlank(message = "El cepo del producto es obligatorio")
+    @NotNull(message = "El cepo es obligatorio")
+    @Positive(message = "El cepo debe ser mayor que 0")
     private Float cepo;
     
     /**
      * Longitud total del puro expresada en centímetros.
      */
     @Column(name = "Longitud")
-    @NotBlank(message = "La longitud del producto es obligatoria")
+    @NotNull(message = "La longitud es obligatoria")
+    @Positive(message = "La longitud debe ser mayor que 0")
     private Float longitud;
     
     /**
@@ -69,7 +73,8 @@ public class Puro {
      * Precio de venta del puro.
      */
     @Column(name = "Precio")
-    @NotBlank(message = "El precio del producto es obligatorio")
+    @NotNull(message = "El precio es obligatorio")
+    @Positive(message = "El precio debe ser mayor que 0")
     private Float precio;
     
     /**
@@ -95,7 +100,8 @@ public class Puro {
      * Tiempo estimado de consumo del puro, expresado en minutos.
      */
     @Column(name = "TiempoConsumo")
-    @NotBlank(message = "El tiempo de consumo es obligatorio")
+    @NotNull(message = "El tiempo de consumo es obligatorio")
+    @Positive(message = "El tiempo de consumo debe ser positivo")
     private int tiempoConsumo;
     
     /**

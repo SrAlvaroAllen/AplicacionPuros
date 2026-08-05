@@ -3,8 +3,12 @@ package com.AplicacionEstanco.Puros.controller;
 import com.AplicacionEstanco.Puros.entity.Estado;
 import com.AplicacionEstanco.Puros.entity.Fortaleza;
 import com.AplicacionEstanco.Puros.entity.Puro;
+import com.AplicacionEstanco.Puros.service.MarcaService;
+import com.AplicacionEstanco.Puros.service.PaisService;
 import com.AplicacionEstanco.Puros.service.PuroService;
+import com.AplicacionEstanco.Puros.service.VitolaService;
 import jakarta.validation.Valid;
+import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -38,6 +42,15 @@ public class PanelAdminController {
     @Autowired
     private PuroService puroService;
     
+    @Autowired
+    private MarcaService marcaService;
+    
+    @Autowired
+    private VitolaService vitolaService;
+    
+    @Autowired
+    private PaisService paisService;
+    
     /**
      * Muestra el listado de puros con soporte para búsqueda (filtrado) y paginación.
      * 
@@ -48,6 +61,10 @@ public class PanelAdminController {
      */
     @GetMapping()
     public String mostrarPanelAdministrador(Model modelo, @RequestParam(required = false) String busqueda, @PageableDefault(size = 5) Pageable pageable){
+        
+        List<Puro> puros = puroService.listarPuros();
+        
+        modelo.addAttribute("puros", puros);
         
         return "menuAdministrador";
     }
@@ -63,6 +80,10 @@ public class PanelAdminController {
     public String mostrarRegistroPuro(Model modelo){
         
         modelo.addAttribute("puro", new Puro());
+        modelo.addAttribute("marcas", marcaService.listarMarcas());
+        modelo.addAttribute("vitolas", vitolaService.listarVitolas());
+        modelo.addAttribute("paises", paisService.listarPaises());
+        
         return "registroPuro";
     }
     

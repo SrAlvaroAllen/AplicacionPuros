@@ -43,8 +43,29 @@ public class PuroServiceImp implements PuroService{
     }
 
     @Override
-    public Puro editarPuro(Long idPuro, Puro puro) {
-        throw new UnsupportedOperationException("Not supported yet."); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/GeneratedMethodBody
+    public Puro editarPuro(Long idPuro, Puro puroEditado) {
+        
+        Puro puro = buscarPuroPorId(idPuro);
+        
+        puro.setNombre(puroEditado.getNombre());
+        puro.setFortaleza(puroEditado.getFortaleza());
+        puro.setCepo(puroEditado.getCepo());
+        puro.setLongitud(puroEditado.getLongitud());
+        puro.setNotaProfesional(puroEditado.getNotaProfesional());
+        puro.setPrecio(puroEditado.getPrecio());
+        puro.setEstado(puroEditado.getEstado());
+        puro.setImagenURL(puroEditado.getImagenURL());
+        puro.setMaridaje(puroEditado.getMaridaje());
+        puro.setTiempoConsumo(puroEditado.getTiempoConsumo());
+        puro.setElaboracion(puroEditado.getElaboracion());
+        puro.setCapa(puroEditado.getCapa());
+        puro.setCapote(puroEditado.getCapote());
+        puro.setTripa(puroEditado.getTripa());
+        puro.setMarca(puroEditado.getMarca());
+        puro.setVitola(puroEditado.getVitola());
+        puro.setPais(puroEditado.getPais());
+        
+        return puroRepository.save(puro);
     }
 
     @Override
