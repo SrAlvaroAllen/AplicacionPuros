@@ -69,14 +69,9 @@ public class PuroServiceImp implements PuroService{
     }
 
     @Override
-    public boolean eliminarPuro(Long idPuro) {
-        puroRepository.deleteById(idPuro);
+    public void eliminarPuro(Long idPuro) {
         
-        if(buscarPuroPorId(idPuro) == null){
-            return true;
-        } else{
-            return false;
-        }
+        puroRepository.deleteById(idPuro);
     }
 
     @Override

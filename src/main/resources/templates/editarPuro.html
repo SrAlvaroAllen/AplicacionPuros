@@ -1,15 +1,251 @@
 <!DOCTYPE html>
-<!--
-Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
-Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this template
--->
-<html>
-    <head>
-        <title>TODO supply a title</title>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    </head>
-    <body>
-        <div>TODO write content</div>
-    </body>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Registro de Puro</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+          rel="stylesheet">
+
+    <link rel="stylesheet" th:href="@{/css/main.css}">
+    <link rel="stylesheet" th:href="@{/css/formularioPuros.css}">
+</head>
+
+<body>
+
+<header>
+    <div class="header-container">
+        <div class="logo">
+            <img src="webroot/images/logoInicio.png" alt="Logo LA CAVA">
+            <span>LA CAVA</span>
+        </div>
+
+        <div class="header-buttons">
+            <a th:href="@{/admin}" class="btnSecondario">Volver</a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="logout-button">
+                    Cerrar sesión
+                </button>
+            </form>
+        </div>
+    </div>
+</header>
+
+<main>
+
+<section class="form-card">
+
+<h1>Nuevo Puro</h1>
+
+<form th:action="@{/admin/editar/{idPuro}(idPuro=${idPuro})}" th:object="${puro}" method="post">
+
+    <section class="form-section">
+        <h2>Información general</h2>
+        
+        <div class="form-grid">
+            
+            <!-- Nombre -->
+            <div class="form-group">
+                <label for="nombre">Nombre</label>
+                <input id="nombre" type="text" th:field="*{nombre}" required>
+            </div>
+            
+            <!-- Marca -->
+            <div class="form-group">
+                <label for="marca">Marca</label>
+                <select id="marca" th:field="*{marca}">
+                    <option value="">Seleccione una marca</option>
+                    <option th:each="marca : ${marcas}"
+                            th:value="${marca.idMarca}"
+                            th:text="${marca.nombre}">
+                    </option>
+                </select>
+            </div>
+            
+            <!-- País -->
+            <div class="form-group">
+                <label for="pais">País</label>
+                <select id="pais" th:field="*{pais}">
+                    <option value="">Seleccione un país</option>
+                    <option th:each="pais : ${paises}"
+                            th:value="${pais.idPais}"
+                            th:text="${pais.nombre}">
+                    </option>
+                </select>
+            </div>
+            
+            <!-- Vitola -->
+            <div class="form-group">
+                <label for="vitola">Vitola</label>
+                <select id="vitola" th:field="*{vitola}">
+                    <option value="">Seleccione una vitola</option>
+                    <option th:each="vitola : ${vitolas}"
+                            th:value="${vitola.idVitola}"
+                            th:text="${vitola.nombre}">
+                    </option>
+                </select>
+            </div>
+        </div>
+    </section>
+    
+    <section class="form-section">
+        <h2>Caraterísticas</h2>
+        <div class="form-grid-5">
+            
+            <!-- Fortaleza -->
+            <div class="form-group">
+                <label for="fortaleza">Fortaleza</label>
+                <select id="fortaleza" th:field="*{fortaleza}">
+                    <option value="">Seleccione una fortaleza</option>
+                    <option th:each="fortaleza : ${T(com.AplicacionEstanco.Puros.entity.Fortaleza).values()}"
+                            th:value="${fortaleza}"
+                            th:text="${fortaleza}">
+                    </option>
+                </select>
+            </div>
+            
+            <!-- Cepo -->
+            <div class="form-group">
+                <label for="cepo">Cepo</label>
+                <input id="cepo" type="number" step="0.1" th:field="*{cepo}">
+            </div>
+            
+            <!-- Longitud -->
+            <div class="form-group">
+                <label for="longitud">Longitud</label>
+                <input id="longitud" type="number" step="0.1" th:field="*{longitud}">
+            </div>
+            
+            <!-- Estado -->
+            <div class="form-group">
+                <label for="estado">Estado</label>
+                <select id="estado" th:field="*{estado}">
+                    <option value="">Seleccione un estado</option>
+                    <option th:each="estado : ${T(com.AplicacionEstanco.Puros.entity.Estado).values()}"
+                            th:value="${estado}"
+                            th:text="${estado}">
+                    </option>
+                </select>
+            </div>
+            
+            <!-- Precio -->
+            <div class="form-group">
+                <label for="precio">Precio (€)</label>
+                <input id="precio" type="number" step="0.01" th:field="*{precio}">
+            </div>
+        </div>
+    </section>
+    
+    <section class="form-section">
+        <h2>Composición</h2>
+        <div class="form-grid">
+            
+            <!-- Capa -->
+            <div class="form-group">
+                <label for="capa">Capa</label>
+                <input id="capa" type="text" th:field="*{capa}">
+            </div>
+            
+            <!-- Capote -->
+            <div class="form-group">
+                <label for="capote">Capote</label>
+                <input id="capote" type="text" th:field="*{capote}">
+            </div>
+            
+            <!-- Tripa -->
+            <div class="form-group">
+                <label for="tripa">Tripa</label>
+                <input id="tripa" type="text" th:field="*{tripa}">
+            </div>
+            
+            <!-- Tiempo de consumo -->
+            <div class="form-group">
+                <label for="tiempoConsumo">Tiempo de consumo (min)</label>
+                <input id="tiempoConsumo" type="number" th:field="*{tiempoConsumo}">
+            </div>
+        </div>
+    </section>
+    
+    <section class="form-section">
+        <h2>Elaboracion</h2>
+        <div class="form-grid">
+            
+            <!-- Elaboración -->
+            <div class="form-group full-width textarea-large">
+                <label for="elaboracion">Elaboracion</label>
+                <textarea id="elaboracion"
+                          rows="6"
+                        th:field="*{elaboracion}">
+                </textarea>
+            </div>
+        </div>
+    </section>
+    
+    <section class="form-section">
+        <h2>Maridaje</h2>
+        
+        <!-- Maridaje -->
+        <div class="form-group full-width">
+            <label for="maridaje">Maridaje Recomendado</label>
+            <textarea id="maridaje" rows="4" th:field="*{maridaje}"></textarea>
+        </div>
+    </section>
+    
+    <section class="form-section">
+        <h2>Nota profesional</h2>
+        <div class="form-grid">
+            
+            <!-- Nota Profesional -->
+            <div class="form-group full-width textarea-x1">
+                <label for="notaProfesional">Nota Profesional</label>
+                <textarea id="notaProfesional" rows="8" th:field="*{notaProfesional}"></textarea>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <h2>Imagen</h2>
+        
+        <div class="form-grid">
+            
+            <!-- Imagen -->
+            <div class="form-group full-width">
+                <label for="imagenURL">URL de la imagen</label>
+                <input id="imagenURL" type="text" th:field="*{imagenURL}">
+            </div>
+        </div>
+    </section>
+    
+    <div class="form-buttons">
+        <a th:href="@{/admin}" class="btn-cancel">
+            Cancelar
+        </a>
+
+        <button type="submit" class="btn-save">
+            Guardar
+        </button>
+    </div>
+
+</form>
+
+</section>
+
+</main>
+
+<footer>
+    <div class="footer-container">
+        <p>
+            “Un buen puro es una conversación entre el tiempo,
+            la tierra y el hombre.”
+        </p>
+    </div>
+</footer>
+
+</body>
 </html>

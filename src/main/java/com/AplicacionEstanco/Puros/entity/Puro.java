@@ -339,4 +339,10 @@ public class Puro {
     public void setVitola(Vitola vitola) {
         this.vitola = vitola;
     }
+
+    @Override
+    public String toString() {
+        return "Puro{" + "idPuro=" + idPuro + ", nombre=" + nombre + ", fortaleza=" + fortaleza + ", cepo=" + cepo + ", longitud=" + longitud + ", notaProfesional=" + notaProfesional + ", precio=" + precio + ", estado=" + estado + ", imagenURL=" + imagenURL + ", maridaje=" + maridaje + ", tiempoConsumo=" + tiempoConsumo + ", elaboracion=" + elaboracion + ", capa=" + capa + ", capote=" + capote + ", tripa=" + tripa + ", marca=" + marca + ", pais=" + pais + ", vitola=" + vitola + '}';
+    }
+    
 }

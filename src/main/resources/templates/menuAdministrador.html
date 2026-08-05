@@ -71,8 +71,10 @@ Click nbfs://nbhost/SystemFileSystem/Templates/Other/html.html to edit this temp
                             <td th:text="${puro.pais.nombre}"></td>
                             <td th:text="${puro.precio}"></td>
                             <td class="actions">
-                                <a th:href="@{/admin/editar}" class="edit-button">Editar</a>
-                                <a th:href="@{/admin/eliminar}" class="delete-button">Eliminar</a>
+                                <a th:href="@{/admin/editar/{idPuro}(idPuro=${puro.idPuro})}" class="edit-button">Editar</a>
+                                <form method="post" th:action="@{/admin/eliminar/{idPuro}(idPuro=${puro.idPuro})}">
+                                    <button type="submit" class="delete-button">Eliminar</button>
+                                </form>                            
                             </td>
                         </tr>
                     </tbody>

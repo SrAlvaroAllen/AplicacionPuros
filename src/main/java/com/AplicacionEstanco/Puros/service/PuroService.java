@@ -62,10 +62,8 @@ public interface PuroService {
      * Elimina un puro a partir de su identificador.
      * 
      * @param idPuro identificador del puro que se desea eliminar.
-     * @return {@code true} si el puro se ha eliminado correctamente,
-     *         {@code false} en caso contrario.
      */
-    public boolean eliminarPuro(Long idPuro);
+    public void eliminarPuro(Long idPuro);
     
     /**
      * Modifica el estado de un puro.

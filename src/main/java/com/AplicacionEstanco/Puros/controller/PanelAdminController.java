@@ -131,6 +131,9 @@ public class PanelAdminController {
         
         Puro puro = puroService.buscarPuroPorId(idPuro);
         modelo.addAttribute("puro", puro);
+        modelo.addAttribute("marcas", marcaService.listarMarcas());
+        modelo.addAttribute("vitolas", vitolaService.listarVitolas());
+        modelo.addAttribute("paises", paisService.listarPaises());
         
         return "editarPuro";
     }
@@ -180,10 +183,10 @@ public class PanelAdminController {
      * @return Redirección al listado de marcas con la página correspondiente.
      */
     @PostMapping("/eliminar/{idPuro}")
-    public String eliminarPuro(@PathVariable Long idPuro, @RequestParam(defaultValue = "0") int page, @RequestParam String busqueda){
+    public String eliminarPuro(@PathVariable Long idPuro){
         
         puroService.eliminarPuro(idPuro);
         
-        return "redirect:/admin?page=" + page;
+        return "redirect:/admin";
     }
 }
